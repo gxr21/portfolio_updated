@@ -245,6 +245,14 @@ body {
   filter: brightness(0) invert(1);
 }
 
+.winter-snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 @keyframes preview-scan {
   from { transform: translateY(-100%); }
   to { transform: translateY(900%); }
