@@ -29,7 +29,7 @@ function NavBar() {
           <button type="button" onClick={toggleLanguage} className="rounded-md border border-primary px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-white" aria-label={t.nav.switchLanguage}>
             {t.nav.switchLanguage}
           </button>
-          <a href="/#contact" className="rounded-md bg-primary px-4 py-2 font-medium text-white transition-colors hover:bg-blue-700">{t.nav.contact}</a>
+          <a href="/#contact" className="rounded-md bg-primary px-4 py-2 font-medium text-white transition-colors hover:bg-primary-hover">{t.nav.contact}</a>
         </div>
       </div>
     </nav>

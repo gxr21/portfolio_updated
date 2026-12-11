@@ -8,8 +8,8 @@ function Monogram({ size = 120 }) {
   return <svg viewBox="0 0 64 64" width={size} height={size} aria-hidden="true">
     <defs>
       <linearGradient id="loader-aj" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="64">
-        <stop offset="0" stopColor="#0145F2" />
-        <stop offset="1" stopColor="#6EA8FF" />
+        <stop offset="0" stopColor="var(--color-primary)" />
+        <stop offset="1" stopColor="var(--color-primary-soft)" />
       </linearGradient>
     </defs>
     <motion.rect x="3" y="3" width="58" height="58" rx="17" fill="none" stroke="url(#loader-aj)" strokeWidth="2.5"
@@ -84,7 +84,7 @@ function LoadingScreen({ mode, pageName, path }) {
 
   return <MotionConfig reducedMotion="user"><main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-surface px-4" dir={direction} aria-busy="true" aria-label={t.common.loading}>
     <motion.div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/10 blur-3xl" animate={{ scale: [1, 1.15, 1] }} transition={{ ...loop, duration: 4 }} />
-    <motion.div className="absolute -bottom-28 -left-24 h-80 w-80 rounded-full bg-blue-300/20 blur-3xl" animate={{ scale: [1.1, 1, 1.1] }} transition={{ ...loop, duration: 4 }} />
+    <motion.div className="absolute -bottom-28 -left-24 h-80 w-80 rounded-full bg-primary/10 blur-3xl" animate={{ scale: [1.1, 1, 1.1] }} transition={{ ...loop, duration: 4 }} />
     <motion.section className="relative flex w-full max-w-md flex-col items-center text-center" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease }}>
       {visualFor(mode, path)}
       <h1 className="mt-8 text-2xl font-bold text-text-heading">{isWelcome ? t.loading.welcome : `${t.loading.transition} ${pageName}`}</h1>

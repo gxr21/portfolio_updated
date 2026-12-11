@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ali-jalal-portfolio-v4'
+const CACHE_NAME = 'ali-jalal-portfolio-v5'
 const APP_SHELL = ['/', '/site.webmanifest', '/favicon.svg']
 
 self.addEventListener('install', (event) => {

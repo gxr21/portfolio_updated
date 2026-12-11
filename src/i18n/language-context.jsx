@@ -44,7 +44,9 @@ const translations = {
         { id:10, title: 'واجهة تحكم الطالب (عملية بولونيا)' , description: 'واجهة تحكم للطالب في نظام التعليم البولوني، بالتعاون مع الجامعة التقنية الجنوبية، لإدارة ملفه الشخصي ومتابعة الدورات الدراسية.'},
         { id:11, title: 'موقع تعليم Php' , description:'موقع لتعليم لغة php بأسلوب جميل و منسق و سهل الفهم و يحتوي على امثلة عملية و مشاريع لتطبيق ما تم تعلمه.'},
         { id:12, title: 'آلة حاسبة' , description:'آلة حاسبة بسيطة وسهلة الاستخدام تتيح للمستخدمين إجراء العمليات الحسابية الأساسية بسرعة وكفاءة.'},
-        { id:13, title:'واجهة غياب الطلاب' , description:'واجهة لعرض غياب الطلاب و متابعة حضورهم و غيابهم و ارسال تنبيهات للطلاب و اولياء امورهم و متابعة اداء الطلاب و تقديم تقارير مفصلة عن الحضور و الغياب و الاداء.'}
+        { id:13, title:'واجهة غياب الطلاب' , description:'واجهة لعرض غياب الطلاب و متابعة حضورهم و غيابهم و ارسال تنبيهات للطلاب و اولياء امورهم و متابعة اداء الطلاب و تقديم تقارير مفصلة عن الحضور و الغياب و الاداء.'},
+        { id:14, title:'امانة برنامج المحاسبين' , description:'أمانة هو برنامج لإدارة المحاسبين، يتيح إضافة المحاسبين وحذفهم ومتابعتهم بسهولة من خلال واجهة واحدة'},
+        { id:15, title:'مراقب النظام' , description:'برنامج سطح مكتب بواجهة سهلة الاستخدام يتيح للمستخدم مراقبة النظام'}
         
       ],
     },
@@ -120,7 +122,9 @@ const translations = {
         { id: 10, title: 'Dashboard Student Bolonya Proccess' , description: 'A student control interface for the Bologna Education System, in collaboration with the Southern Technical University, to manage their profile and courses.'},
         { id: 11, title: 'Php Learning Website' , description:'A website for learning PHP in a beautiful, organized, and easy-to-understand style, containing practical examples and projects to apply what has been learned.'},
         { id: 12, title: 'Calculator' , description:'A simple and easy-to-use calculator that allows users to perform basic arithmetic operations quickly and efficiently.'},
-        { id: 13, title: 'Absence' , description:'An interface to display student absences, track their attendance and absence, send alerts to students and their parents, monitor student performance, and provide detailed reports on attendance, absence, and performance.'}
+        { id: 13, title: 'Absence' , description:'An interface to display student absences, track their attendance and absence, send alerts to students and their parents, monitor student performance, and provide detailed reports on attendance, absence, and performance.'},
+        { id: 14, title: 'Amanah Accounting' , description:'Amana is an accountant management application that allows you to add, remove, and keep track of accountants through a single interface.'},
+        { id: 14, title: 'System Monitoring' , description:'A desktop program with a user-friendly interface that allows the user to monitor the system.'}
       ],
     },
     courses: {

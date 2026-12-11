@@ -7,7 +7,7 @@ import NavBar from '../components/navbar/navbar.jsx'
 import { useLanguage } from '../i18n/language-context.jsx'
 import { cardReveal, scrollReveal, scrollViewport, staggerContainer } from '../components/animations/scroll-reveal.jsx'
 
-const images = ['/sse.jpg', '/securitypackege.jpg', '/midecalcenter.jpg', '/academichorizon.jpg', '/dashboard.jpg','/ThenAndNow.jpg','/srab.jpg','/Thrwa.jpg','/wsaly.jpg','/dashboardstudent.jpg','/PHP_Website.jpg','/claculator.jpg','/abssence.jpg']
+const images = ['/sse.jpg', '/securitypackege.jpg', '/midecalcenter.jpg', '/academichorizon.jpg', '/dashboard.jpg','/ThenAndNow.jpg','/srab.jpg','/Thrwa.jpg','/wsaly.jpg','/dashboardstudent.jpg','/PHP_Website.jpg','/claculator.jpg','/abssence.jpg','/amanah_accounting.jpg','/system_monitor.jpg']
 const githubProfile = 'https://github.com/gxr21'
 const projectLinks = {
   1: 'https://github.com/gxr21/SseEncryptedFiles.git',
@@ -90,6 +90,17 @@ const projectTechs = {
     { name: 'HTML5', icon: '/html5.svg' },
     { name: 'SQL', icon: '/mysql.svg' },
   ],
+  14: [
+    { name: 'C++', icon: '/cplusplus.svg' },
+    { name: 'React', icon: '/react.svg' },
+    { name: 'Redis', icon: '/redis.svg' },
+  ],
+  15: [
+    { name: 'Python', icon: '/python.svg' },
+    // { name: 'React', icon: '/react.svg' },
+    // { name: 'Redis', icon: '/redis.svg' },
+  ],
+
 }
 
 function Projects() {
@@ -193,7 +204,7 @@ function Projects() {
       })}
         </motion.div>
         </motion.section>
-        <a href="/#home" className="fixed bottom-6 left-6 z-50 rounded-full bg-primary p-4 text-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-blue-700 hover:shadow-xl" aria-label={t.common.backHome} title={t.common.backHome}>
+        <a href="/#home" className="fixed bottom-6 left-6 z-50 rounded-full bg-primary p-4 text-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-primary-hover hover:shadow-xl" aria-label={t.common.backHome} title={t.common.backHome}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" /><path d="M9 22v-10h6v10" />
           </svg>

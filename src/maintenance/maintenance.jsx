@@ -4,7 +4,7 @@ function Maintenance() {
   const { direction, t } = useLanguage()
   return <main className="relative flex min-h-screen items-center overflow-hidden bg-surface px-4 py-12" dir={direction}>
     <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-primary/10 blur-3xl" />
-    <div className="absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-blue-300/20 blur-3xl" />
+    <div className="absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-primary/10 blur-3xl" />
     <section className="relative mx-auto w-full max-w-2xl rounded-[2rem] border border-border bg-card/85 px-6 py-12 text-center shadow-xl backdrop-blur sm:px-12 sm:py-16">
     <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-2xl bg-primary text-4xl text-white shadow-lg shadow-primary/25">
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
