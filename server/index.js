@@ -286,9 +286,104 @@ function writeLessons(courseId, lessons) {
   fs.writeFileSync(file, JSON.stringify(lessons, null, 2))
 }
 
+function lessonStatsKeys(courseId, lessonId) {
+  return {
+    viewers: `portfolio:lesson:${courseId}:${lessonId}:viewers`,
+    likers: `portfolio:lesson:${courseId}:${lessonId}:likers`,
+  }
+}
+
+function validViewerId(viewerId) {
+  return typeof viewerId === 'string' && /^[a-zA-Z0-9_-]{16,128}$/.test(viewerId)
+}
+
+async function getLessonStats(courseId, lessonId, viewerId) {
+  if (!redis) throw new Error('Upstash Redis configuration is missing.')
+
+  const { viewers, likers } = lessonStatsKeys(courseId, lessonId)
+  const [views, likes, liked] = await Promise.all([
+    redis.scard(viewers),
+    redis.scard(likers),
+    validViewerId(viewerId) ? redis.sismember(likers, viewerId) : false,
+  ])
+  return {
+    views: Number(views || 0),
+    likes: Number(likes || 0),
+    liked: Boolean(liked),
+  }
+}
+
+function findLesson(courseId, lessonId) {
+  return readLessons(courseId).find((item) => item.id === lessonId)
+}
+
 app.get('/api/courses/:courseId/lessons', (req, res) => {
   if (!COURSE_IDS.includes(req.params.courseId)) return res.status(404).json({ error: 'unknown-course' })
   return res.json({ lessons: readLessons(req.params.courseId) })
+})
+
+app.get('/api/courses/:courseId/lessons/:lessonId/stats', async (req, res) => {
+  const { courseId, lessonId } = req.params
+  if (!COURSE_IDS.includes(courseId) || !findLesson(courseId, lessonId)) {
+    return res.status(404).json({ error: 'unknown-lesson' })
+  }
+
+  try {
+    return res.json(await getLessonStats(courseId, lessonId, req.query.viewerId))
+  } catch (error) {
+    console.error('Error reading lesson stats:', error)
+    return res.status(503).json({ error: 'Lesson stats are temporarily unavailable.' })
+  }
+})
+
+app.post('/api/courses/:courseId/lessons/:lessonId/views', async (req, res) => {
+  const { courseId, lessonId } = req.params
+  const viewerId = req.body?.viewerId
+  if (!COURSE_IDS.includes(courseId) || !findLesson(courseId, lessonId)) {
+    return res.status(404).json({ error: 'unknown-lesson' })
+  }
+  if (!validViewerId(viewerId)) return res.status(400).json({ error: 'Invalid viewer.' })
+
+  try {
+    if (!redis) throw new Error('Upstash Redis configuration is missing.')
+    const { viewers, likers } = lessonStatsKeys(courseId, lessonId)
+    await redis.sadd(viewers, viewerId)
+    const [views, likes, liked] = await Promise.all([
+      redis.scard(viewers),
+      redis.scard(likers),
+      redis.sismember(likers, viewerId),
+    ])
+    return res.json({ views: Number(views || 0), likes: Number(likes || 0), liked: Boolean(liked) })
+  } catch (error) {
+    console.error('Error saving lesson view:', error)
+    return res.status(503).json({ error: 'Lesson stats are temporarily unavailable.' })
+  }
+})
+
+app.post('/api/courses/:courseId/lessons/:lessonId/likes', async (req, res) => {
+  const { courseId, lessonId } = req.params
+  const viewerId = req.body?.viewerId
+  if (!COURSE_IDS.includes(courseId) || !findLesson(courseId, lessonId)) {
+    return res.status(404).json({ error: 'unknown-lesson' })
+  }
+  if (!validViewerId(viewerId)) return res.status(400).json({ error: 'Invalid viewer.' })
+
+  try {
+    if (!redis) throw new Error('Upstash Redis configuration is missing.')
+    const { likers, viewers } = lessonStatsKeys(courseId, lessonId)
+    const alreadyLiked = await redis.sismember(likers, viewerId)
+    if (alreadyLiked) await redis.srem(likers, viewerId)
+    else await redis.sadd(likers, viewerId)
+
+    const [views, likes] = await Promise.all([
+      redis.scard(viewers),
+      redis.scard(likers),
+    ])
+    return res.json({ views: Number(views || 0), likes: Number(likes || 0), liked: !alreadyLiked })
+  } catch (error) {
+    console.error('Error updating lesson like:', error)
+    return res.status(503).json({ error: 'Lesson stats are temporarily unavailable.' })
+  }
 })
 
 app.post('/api/courses/:courseId/lessons', (req, res) => {
