@@ -16,9 +16,12 @@ const certificates = [
 ]
 
 function LandingPage() {
-  const { direction, t } = useLanguage()
+  const { direction, language, t } = useLanguage()
   const [coursesWithLessons, setCoursesWithLessons] = useState({})
   const [lessonsReady, setLessonsReady] = useState(false)
+  const cv = language === 'ar'
+    ? { href: '/uplod/Ali_Jalal_CV_Arabic.pdf', download: 'Ali_Jalal_CV_Arabic.pdf' }
+    : { href: '/uplod/Ali-Jalal-CV.pdf', download: 'Ali-Jalal-CV.pdf' }
 
   useEffect(() => {
     let isMounted = true
@@ -42,7 +45,7 @@ function LandingPage() {
 
   return <><NavBar /><main className="min-h-screen bg-surface" dir={direction}>
     <motion.section id="home" variants={scrollReveal} initial="hidden" whileInView="visible" viewport={scrollViewport} className="container mx-auto flex flex-col items-center justify-between px-4 py-20 scroll-mt-20 md:flex-row">
-      <div className="max-w-2xl"><h1 className="mb-4 text-6xl font-bold text-text-heading">{t.landing.name}</h1><h2 className="text-2xl font-bold text-text-heading">{t.landing.role}</h2><p className="mt-4 text-lg leading-8 text-text-body">{t.landing.intro}</p><a href="/uplod/Ali-Jalal-CV.pdf" download="Ali-Jalal-CV.pdf" className="mt-6 inline-flex h-12 w-44 items-center justify-center rounded-md border border-primary text-primary transition-colors hover:bg-primary hover:text-white">{t.landing.downloadCv}</a></div>
+      <div className="max-w-2xl"><h1 className="mb-4 text-6xl font-bold text-text-heading">{t.landing.name}</h1><h2 className="text-2xl font-bold text-text-heading">{t.landing.role}</h2><p className="mt-4 text-lg leading-8 text-text-body">{t.landing.intro}</p><a href={cv.href} download={cv.download} className="mt-6 inline-flex h-12 w-44 items-center justify-center rounded-md border border-primary text-primary transition-colors hover:bg-primary hover:text-white">{t.landing.downloadCv}</a></div>
       <img src="/profilecv.jpeg" alt={t.landing.name} className="mt-10 h-72 w-72 rounded-full object-cover shadow-lg md:mt-0" />
     </motion.section>
 

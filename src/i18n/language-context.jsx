@@ -124,7 +124,7 @@ const translations = {
         { id: 12, title: 'Calculator' , description:'A simple and easy-to-use calculator that allows users to perform basic arithmetic operations quickly and efficiently.'},
         { id: 13, title: 'Absence' , description:'An interface to display student absences, track their attendance and absence, send alerts to students and their parents, monitor student performance, and provide detailed reports on attendance, absence, and performance.'},
         { id: 14, title: 'Amanah Accounting' , description:'Amana is an accountant management application that allows you to add, remove, and keep track of accountants through a single interface.'},
-        { id: 14, title: 'System Monitoring' , description:'A desktop program with a user-friendly interface that allows the user to monitor the system.'}
+        { id: 15, title: 'System Monitoring' , description:'A desktop program with a user-friendly interface that allows the user to monitor the system.'}
       ],
     },
     courses: {

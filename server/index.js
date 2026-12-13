@@ -92,7 +92,7 @@ async function getVisitorCount(increment = false) {
   return Number(count || 0)
 }
 
-const PROJECT_IDS = Array.from({ length: 13 }, (_, index) => index + 1)
+const PROJECT_IDS = Array.from({ length: 15 }, (_, index) => index + 1)
 
 function projectRatingKeys(projectId) {
   return {
