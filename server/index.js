@@ -302,7 +302,10 @@ app.post('/api/courses/:courseId/lessons', (req, res) => {
     }
     if (!req.file) return res.status(400).json({ error: 'invalid-video' })
 
-    const title = path.basename(req.file.originalname, path.extname(req.file.originalname)).replace(/[^\p{L}\p{N}\s._-]/gu, '').trim().slice(0, 120) || 'مقطع'
+    const submittedTitle = typeof req.body.title === 'string' && req.body.title.trim()
+      ? req.body.title
+      : path.basename(req.file.originalname, path.extname(req.file.originalname))
+    const title = submittedTitle.replace(/[^\p{L}\p{N}\s._-]/gu, '').trim().slice(0, 120) || 'مقطع'
     const lesson = {
       id: crypto.randomBytes(8).toString('hex'),
       title,

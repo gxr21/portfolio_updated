@@ -44,9 +44,11 @@ function CoursePage({ courseId }) {
     setStatus('')
 
     try {
-      for (const file of files) {
+      const customTitle = event.target.elements.title.value.trim()
+      for (const [index, file] of files.entries()) {
         const body = new FormData()
         body.append('video', file)
+        body.append('title', files.length > 1 && customTitle ? `${customTitle} ${index + 1}` : customTitle)
         const response = await fetch(`/api/courses/${courseId}/lessons`, { method: 'POST', body })
         const payload = await response.json().catch(() => ({}))
         if (!response.ok) {
@@ -97,6 +99,9 @@ function CoursePage({ courseId }) {
       </div>}
 
       {isDevelopment && <form onSubmit={handleUpload} className="mt-8 max-w-xl rounded-2xl border border-border bg-card p-6 shadow">
+        <label htmlFor="lesson-title" className="mb-2 block text-sm font-medium text-text-heading">{t.courses.videoTitle}</label>
+        <input id="lesson-title" name="title" type="text" maxLength={120} placeholder={t.courses.videoTitlePlaceholder} className="mb-2 block w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-text-heading" />
+        <p className="mb-4 text-xs text-text-body">{t.courses.videoTitleHint}</p>
         <input name="video" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" multiple className="block w-full text-sm text-text-body file:me-4 file:rounded-md file:border-0 file:bg-primary file:px-4 file:py-2 file:font-medium file:text-white" />
         <button type="submit" disabled={isUploading} className="mt-4 rounded-md bg-primary px-4 py-2 font-medium text-white transition-colors hover:bg-primary-hover disabled:opacity-60">{isUploading ? t.courses.uploading : t.courses.upload}</button>
         {status && <p className="mt-3 text-sm text-text-body">{status}</p>}

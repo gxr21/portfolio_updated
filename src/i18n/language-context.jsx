@@ -53,6 +53,7 @@ const translations = {
     courses: {
       title: 'الكورسات', empty: 'لا توجد كورسات حالية', open: 'فتح الكورس', back: 'العودة إلى الكورسات', loading: 'جارِ تحميل المحتوى التعليمي',
       upload: 'رفع المقاطع', uploading: 'جارِ الرفع...',
+      videoTitle: 'اسم الفيديو', videoTitlePlaceholder: 'اكتب اسمًا للفيديو (اختياري)', videoTitleHint: 'اتركه فارغًا لاستخدام اسم الملف. عند رفع عدة مقاطع، ستُضاف أرقام تلقائيًا للاسم.',
       uploadSuccess: 'تم رفع المقطع بنجاح.', uploadFailed: 'تعذر رفع المقطع. حاول مرة أخرى.',
       delete: 'حذف', deleteConfirm: 'هل تريد حذف هذا المقطع؟', deleteSuccess: 'تم حذف المقطع.', deleteFailed: 'تعذر حذف المقطع.',
       uploadUnavailable: 'رفع المقاطع متاح في بيئة التطوير فقط.',
@@ -130,6 +131,7 @@ const translations = {
     courses: {
       title: 'Courses', empty: 'No courses currently', open: 'Open course', back: 'Back to courses', loading: 'Loading learning content',
       upload: 'Upload lessons', uploading: 'Uploading...',
+      videoTitle: 'Video title', videoTitlePlaceholder: 'Enter a video title (optional)', videoTitleHint: 'Leave blank to use the file name. When uploading multiple videos, numbers are added to the title automatically.',
       uploadSuccess: 'The lesson was uploaded.', uploadFailed: 'The lesson could not be uploaded. Please try again.',
       delete: 'Delete', deleteConfirm: 'Delete this lesson?', deleteSuccess: 'The lesson was deleted.', deleteFailed: 'The lesson could not be deleted.',
       uploadUnavailable: 'Uploading lessons is only available in development.',
