@@ -54,7 +54,6 @@ function CoursesPage() {
 
   useEffect(() => {
     let isMounted = true
-
     async function loadLessons() {
       const minimumDelay = new Promise((resolve) => window.setTimeout(resolve, minimumLoaderMs))
       try {

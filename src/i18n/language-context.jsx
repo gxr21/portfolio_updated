@@ -58,6 +58,7 @@ const translations = {
       delete: 'حذف', deleteConfirm: 'هل تريد حذف هذا المقطع؟', deleteSuccess: 'تم حذف المقطع.', deleteFailed: 'تعذر حذف المقطع.',
       uploadUnavailable: 'رفع المقاطع متاح في بيئة التطوير فقط.',
       invalidVideo: 'يُقبل فقط مقطع فيديو بصيغة MP4 أو WebM أو MOV.', fileTooLarge: 'حجم المقطع أكبر من الحد المسموح (90 ميغابايت).',
+      like: 'اعجاب', liked: 'أعجبني', views: 'مشاهدة',
       items: [
         { id: 'cpp', title: 'كورس C++ للمبتدئين', description: 'أساسيات لغة C++ من الصفر: المتغيرات، الشروط، الحلقات، وأول البرامج.' },
         { id: 'javascript', title: 'كورس جافاسكربت للمبتدئين', description: 'مدخل عملي إلى جافاسكربت لفهم الصفحة التفاعلية وكتابة أول السكربتات.' },
@@ -136,6 +137,7 @@ const translations = {
       delete: 'Delete', deleteConfirm: 'Delete this lesson?', deleteSuccess: 'The lesson was deleted.', deleteFailed: 'The lesson could not be deleted.',
       uploadUnavailable: 'Uploading lessons is only available in development.',
       invalidVideo: 'Only an MP4, WebM, or MOV video is accepted.', fileTooLarge: 'The video is larger than the 90 MB limit.',
+      like: 'Like', liked: 'Liked', views: 'Views',
       items: [
         { id: 'cpp', title: 'C++ for Beginners', description: 'C++ from the ground up: variables, conditions, loops, and your first programs.' },
         { id: 'javascript', title: 'JavaScript for Beginners', description: 'A practical introduction to JavaScript for interactive pages and your first scripts.' },
